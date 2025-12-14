@@ -59,34 +59,33 @@ export default function About() {
         <div className="about-content">
           <div className="about-text">
             <p className="about-intro">
-              I'm a creative developer based in <span className="highlight">San Francisco</span>,
-              specializing in crafting immersive digital experiences that push the boundaries
-              of what's possible on the web.
+              I'm a Full Stack Developer based in <span className="highlight">Bangalore, India</span>,
+              building scalable systems and digital products that handle real-world complexity
+              at scale.
             </p>
             <p className="about-body">
-              With over 8 years of experience, I've collaborated with startups, agencies,
-              and Fortune 500 companies to bring their visions to life. My approach combines
-              technical precision with artistic sensibility, resulting in work that's both
-              beautiful and functional.
+              With a B.Tech in Electronics & Communications and 2+ years of hands-on experience,
+              I've worked at early-stage startups building everything from LLM-powered applications
+              to document processing systems handling millions of documents monthly.
             </p>
             <p className="about-body">
-              When I'm not coding, you'll find me exploring new design trends, experimenting
-              with generative art, or searching for the perfect cup of coffee.
+              I thrive on solving hard problems — whether it's designing orchestration layers,
+              building microservices, or shipping MVPs from zero to production.
             </p>
           </div>
 
           <div className="about-stats">
             <div className="stat">
-              <span className="stat-number">8+</span>
+              <span className="stat-number">2+</span>
               <span className="stat-label">Years Experience</span>
             </div>
             <div className="stat">
-              <span className="stat-number">50+</span>
-              <span className="stat-label">Projects Completed</span>
+              <span className="stat-number">1M+</span>
+              <span className="stat-label">Docs Processed Monthly</span>
             </div>
             <div className="stat">
-              <span className="stat-number">30+</span>
-              <span className="stat-label">Happy Clients</span>
+              <span className="stat-number">2</span>
+              <span className="stat-label">Hackathon Wins</span>
             </div>
           </div>
         </div>

@@ -58,19 +58,19 @@ export default function Contact() {
 
         <div className="contact-content">
           <p className="contact-intro">
-            Have a project in mind? I'd love to hear about it.
-            Let's create something extraordinary together.
+            Have a project in mind or looking for a developer who can ship?
+            Let's build something great together.
           </p>
 
-          <a href="mailto:hello@yourname.com" className="contact-email">
-            hello@yourname.com
+          <a href="mailto:desaisumeet02@gmail.com" className="contact-email">
+            desaisumeet02@gmail.com
           </a>
 
           <div className="contact-socials">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="contact-social">GitHub</a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="contact-social">LinkedIn</a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="contact-social">Twitter</a>
-            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" className="contact-social">Dribbble</a>
+            <a href="https://github.com/Sumeet213" target="_blank" rel="noopener noreferrer" className="contact-social">GitHub</a>
+            <a href="https://www.linkedin.com/in/sumeet-desai-6b4416201/" target="_blank" rel="noopener noreferrer" className="contact-social">LinkedIn</a>
+            <a href="https://x.com/SumeetDesai12" target="_blank" rel="noopener noreferrer" className="contact-social">Twitter</a>
+            <a href="https://pixelcommit.space" target="_blank" rel="noopener noreferrer" className="contact-social">PixelCommit</a>
           </div>
         </div>
       </div>

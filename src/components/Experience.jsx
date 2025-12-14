@@ -6,22 +6,16 @@ gsap.registerPlugin(ScrollTrigger)
 
 const timeline = [
   {
-    date: '2022 — Present',
-    title: 'Senior Creative Developer',
-    company: 'Acme Studios',
-    description: 'Leading development of interactive web experiences for global brands. Mentoring junior developers and establishing best practices.',
+    date: 'Oct 2024 — Present',
+    title: 'Founding Engineer',
+    company: 'August Innovate',
+    description: 'Leading automation of financial document workflows, processing millions of documents monthly using GCP and Generative AI. Built workflow management tools with React Flow and orchestration layers for scalable document processing.',
   },
   {
-    date: '2019 — 2022',
-    title: 'Frontend Developer',
-    company: 'Digital Agency Co.',
-    description: 'Built responsive websites and web applications for clients across various industries. Specialized in animation and interaction design.',
-  },
-  {
-    date: '2017 — 2019',
-    title: 'Junior Developer',
-    company: 'Startup Inc.',
-    description: 'Developed and maintained frontend features for a SaaS platform. First introduction to React and modern JavaScript frameworks.',
+    date: 'Nov 2022 — Oct 2024',
+    title: 'Full Stack Developer',
+    company: 'dotkonnekt',
+    description: 'Spearheaded MVP development with LLMs, Data Pipelines, and REST APIs. Built high-performance microservices using FastAPI, NestJS, Elasticsearch, and DynamoDB on AWS and Azure.',
   },
 ]
 
@@ -30,17 +24,26 @@ export default function Experience() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.timeline-item', {
+      const tl = gsap.timeline({
         scrollTrigger: {
           trigger: '.timeline',
           start: 'top 80%',
-        },
+        }
+      })
+
+      tl.from('.timeline-item', {
         x: -50,
         opacity: 0,
         duration: 0.8,
         stagger: 0.2,
         ease: 'power3.out',
       })
+        .from('.timeline-marker', {
+          scale: 0,
+          duration: 0.4,
+          stagger: 0.2,
+          ease: 'back.out(1.7)',
+        }, '-=0.5')
     }, expRef)
 
     return () => ctx.revert()

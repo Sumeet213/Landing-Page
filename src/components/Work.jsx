@@ -5,12 +5,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const projects = [
-  { id: 1, name: 'Nexus Platform', domain: 'nexus.io', color: '#4A90A4', label: 'Nexus' },
-  { id: 2, name: 'Forge Studio', domain: 'forgestudio.co', color: '#E85A4F', label: 'Forge' },
-  { id: 3, name: 'Aura Finance', domain: 'aura.finance', color: '#2D3047', label: 'Aura' },
-  { id: 4, name: 'Bloom Health', domain: 'bloomhealth.app', color: '#7B9E89', label: 'Bloom' },
-  { id: 5, name: 'Prism Analytics', domain: 'prism.dev', color: '#F4A259', label: 'Prism' },
-  { id: 6, name: 'Zenith Labs', domain: 'zenithlabs.xyz', color: '#8B5CF6', label: 'Zenith' },
+  {
+    id: 1,
+    name: 'PixelCommit',
+    domain: 'pixelcommit.space',
+    color: '#4CAF50',
+    image: '/image.png',
+    description: 'Design in the browser. Ship to GitHub.',
+    link: 'https://pixelcommit.space'
+  },
 ]
 
 export default function Work() {
@@ -18,17 +21,43 @@ export default function Work() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.work-item', {
-        scrollTrigger: {
-          trigger: '.work-grid',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse',
-        },
-        y: 80,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'power3.out',
+      // Skew on scroll velocity
+      let proxy = { skew: 0 }
+      let skewSetter = gsap.quickSetter('.work-item', 'skewY', 'deg')
+      let clamp = gsap.utils.clamp(-10, 10)
+
+      ScrollTrigger.create({
+        onUpdate: (self) => {
+          let skew = clamp(self.getVelocity() / -300)
+          if (Math.abs(skew) > Math.abs(proxy.skew)) {
+            proxy.skew = skew
+            gsap.to(proxy, {
+              skew: 0,
+              duration: 0.8,
+              ease: 'power3',
+              overwrite: true,
+              onUpdate: () => skewSetter(proxy.skew)
+            })
+          }
+        }
+      })
+
+      // Reveal animation with random rotation
+      gsap.utils.toArray('.work-item').forEach((item, i) => {
+        gsap.from(item, {
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse',
+          },
+          y: 100,
+          opacity: 0,
+          rotation: Math.random() * 10 - 5, // Random rotation -5 to 5
+          scale: 0.9,
+          duration: 1.2,
+          ease: 'power4.out',
+          delay: i % 3 * 0.1 // Stagger based on column (simplified)
+        })
       })
     }, workRef)
 
@@ -44,19 +73,41 @@ export default function Work() {
       </div>
 
       <div className="work-grid">
-        {projects.map((project) => (
-          <article key={project.id} className="work-item" data-project={project.id}>
-            <div className="work-image">
-              <div className="work-placeholder" style={{ '--accent': project.color }}>
-                <span className="placeholder-text">{project.label}</span>
+        {projects.map((project) => {
+          const Wrapper = project.link ? 'a' : 'article'
+          const wrapperProps = project.link
+            ? { href: project.link, target: '_blank', rel: 'noopener noreferrer' }
+            : {}
+
+          return (
+            <Wrapper
+              key={project.id}
+              className="work-item"
+              data-project={project.id}
+              {...wrapperProps}
+            >
+              <div className="work-image">
+                {project.image ? (
+                  <img src={project.image} alt={project.name} className="work-screenshot" />
+                ) : (
+                  <div className="work-placeholder" style={{ '--accent': project.color }}>
+                    <span className="placeholder-text">{project.label}</span>
+                  </div>
+                )}
               </div>
-            </div>
-            <div className="work-info">
-              <h3 className="work-title">{project.name}</h3>
-              <span className="work-domain">{project.domain}</span>
-            </div>
-          </article>
-        ))}
+              <div className="work-info">
+                <h3 className="work-title">{project.name}</h3>
+                <span className="work-domain">{project.domain}</span>
+                {project.description && (
+                  <p className="work-description">{project.description}</p>
+                )}
+                {project.link && (
+                  <span className="work-link-indicator">View Live →</span>
+                )}
+              </div>
+            </Wrapper>
+          )
+        })}
       </div>
     </section>
   )

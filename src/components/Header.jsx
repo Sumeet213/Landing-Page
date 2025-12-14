@@ -5,33 +5,20 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
+      // Check if we've scrolled past the hero
+      setScrolled(window.scrollY > window.innerHeight - 100)
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   return (
-    <header className={`header ${scrolled ? 'header--scrolled' : ''}`}>
-      <nav className="nav">
-        <div className="nav-left">
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="social-link">
-            <span className="social-icon">GH</span>
-            <span className="social-count">2.4k</span>
-          </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link">
-            <span className="social-icon">LI</span>
-          </a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-link">
-            <span className="social-icon">TW</span>
-            <span className="social-count">12k</span>
-          </a>
-        </div>
-
-        <a href="#" className="nav-logo">Your Name</a>
-
-        <div className="nav-right">
-          <a href="#contact" className="btn-inquiry">Let's Talk</a>
+    <header className={`header-minimal ${scrolled ? 'header--light' : ''}`}>
+      <nav className="nav-minimal">
+        <div className="nav-links">
+          <a href="#work" className="nav-link">Work</a>
+          <a href="#about" className="nav-link">Info</a>
+          <a href="#contact" className="nav-link">Connect</a>
         </div>
       </nav>
     </header>
