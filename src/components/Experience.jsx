@@ -9,13 +9,13 @@ const timeline = [
     date: 'Oct 2024 — Present',
     title: 'Founding Engineer',
     company: 'August Innovate',
-    description: 'Leading automation of financial document workflows, processing millions of documents monthly using GCP and Generative AI. Built workflow management tools with React Flow and orchestration layers for scalable document processing.',
+    description: 'Building the doc processing pipeline from scratch. Financial documents, GCP, lots of GenAI stuff. Also built a workflow editor with React Flow that I\'m pretty proud of.',
   },
   {
     date: 'Nov 2022 — Oct 2024',
     title: 'Full Stack Developer',
     company: 'dotkonnekt',
-    description: 'Spearheaded MVP development with LLMs, Data Pipelines, and REST APIs. Built high-performance microservices using FastAPI, NestJS, Elasticsearch, and DynamoDB on AWS and Azure.',
+    description: 'Built the MVP — LLMs, data pipelines, the whole thing. FastAPI, NestJS, Elasticsearch on AWS/Azure. Learned a lot about what not to do.',
   },
 ]
 
