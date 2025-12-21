@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Stack() {
-  const techs = ['JavaScript', 'Python', 'React', 'Node.js', 'NestJS', 'FastAPI', 'AWS', 'GCP', 'MongoDB', 'MySQL', 'DynamoDB', 'Elasticsearch', 'Kafka', 'Langchain']
+  const techs = ['JavaScript', 'Python', 'React', 'Node.js', 'AWS', 'MongoDB', 'Postgres', 'Redis']
   const stackRef = useRef(null)
   const trackRef = useRef(null)
 

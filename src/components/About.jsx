@@ -59,18 +59,13 @@ export default function About() {
         <div className="about-content">
           <div className="about-text">
             <p className="about-intro">
-              I'm a Full Stack Developer based in <span className="highlight">Bangalore, India</span>,
-              building scalable systems and digital products that handle real-world complexity
-              at scale.
+              I'm based in <span className="highlight">Bangalore</span>. I've spent the last few years at startups, mostly building backends, wrangling APIs, and trying to make things not break at 3am.
             </p>
             <p className="about-body">
-              With a B.Tech in Electronics & Communications and 2+ years of hands-on experience,
-              I've worked at early-stage startups building everything from LLM-powered applications
-              to document processing systems handling millions of documents monthly.
+              I like working on problems where I don't know the answer yet. Most of my work has been at early-stage companies where you wear multiple hats and figure things out as you go.
             </p>
             <p className="about-body">
-              I thrive on solving hard problems — whether it's designing orchestration layers,
-              building microservices, or shipping MVPs from zero to production.
+              When I'm not coding, I'm probably reading about something completely unrelated or tinkering with a side project that may or may not see the light of day.
             </p>
           </div>
 

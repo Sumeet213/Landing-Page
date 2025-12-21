@@ -11,7 +11,7 @@ const projects = [
     domain: 'pixelcommit.space',
     color: '#4CAF50',
     image: '/image.png',
-    description: 'Design in the browser. Ship to GitHub.',
+    description: 'Visual editor that commits directly to GitHub. Built for designers who code.',
     link: 'https://pixelcommit.space'
   },
   {
@@ -20,7 +20,7 @@ const projects = [
     domain: 'processpay.ai',
     color: '#2196F3',
     image: '/processpay.png',
-    description: 'Streamlined payment processing for modern businesses.',
+    description: 'Payment infra for startups. Handles the boring stuff so you don\'t have to.',
     link: 'https://processpay.ai'
   },
   {
@@ -29,7 +29,7 @@ const projects = [
     domain: 'procesync.ai',
     color: '#9C27B0',
     image: '/procesync.png',
-    description: 'Real-time process synchronization and automation.',
+    description: 'Keeps your data in sync across tools. Works in the background.',
     link: 'https://procesync.ai'
   },
 ]

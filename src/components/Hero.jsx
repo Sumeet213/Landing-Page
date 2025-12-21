@@ -323,7 +323,7 @@ export default function Hero() {
               </defs>
               <text className="ring-text">
                 <textPath href="#circlePath">
-                  FULL STACK DEVELOPER • BUILDER • CREATOR • SYSTEMS THINKER •
+                  WRITES CODE • SHIPS PRODUCTS • BREAKS THINGS • FIXES THEM •
                 </textPath>
               </text>
             </svg>
@@ -334,10 +334,10 @@ export default function Hero() {
             </div>
           </div>
 
-          <h1 className="hero-title">Hi, I'm Sumeet!</h1>
+          <h1 className="hero-title">I build things for the internet</h1>
 
           <p className="hero-subtitle">
-            Full Stack Developer building scalable systems and digital products at startups.
+            Developer at early-stage startups. I like shipping fast and figuring things out along the way.
           </p>
 
           <div className="hero-buttons">
