@@ -1,87 +1,218 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import Matter from 'matter-js'
 
-// Floating project cards data with colors and icons
-const projectCards = [
-  { id: 1, title: 'PixelCommit', x: '6%', y: '18%', rotate: -8, delay: 0.2, color: '#E8F5E9', accent: '#4CAF50', icon: 'code' },
-  { id: 2, title: 'API Gateway', x: '78%', y: '14%', rotate: 6, delay: 0.3, color: '#E3F2FD', accent: '#2196F3', icon: 'api' },
-  { id: 3, title: 'Dashboard', x: '82%', y: '42%', rotate: 12, delay: 0.4, color: '#FFF3E0', accent: '#FF9800', icon: 'chart' },
-  { id: 4, title: 'AI Pipeline', x: '3%', y: '52%', rotate: -6, delay: 0.5, color: '#F3E5F5', accent: '#9C27B0', icon: 'ai' },
-  { id: 5, title: 'Auth System', x: '75%', y: '68%', rotate: 8, delay: 0.6, color: '#FFEBEE', accent: '#F44336', icon: 'lock' },
+// Physics-enabled skill cards - split into left and right
+const leftCards = [
+  { label: 'React', color: '#61DAFB', bg: '#E1F5FE' },
+  { label: 'Node.js', color: '#43A047', bg: '#E8F5E9' },
+  { label: 'TypeScript', color: '#3178C6', bg: '#E3F2FD' },
+  { label: 'Python', color: '#3776AB', bg: '#FFF8E1' },
+  { label: 'AWS', color: '#FF9900', bg: '#FFF3E0' },
+  { label: 'Docker', color: '#2496ED', bg: '#E3F2FD' },
 ]
 
-const cardIcons = {
-  code: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <polyline points="16 18 22 12 16 6"/>
-      <polyline points="8 6 2 12 8 18"/>
-    </svg>
-  ),
-  api: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-      <path d="M22 6l-10 7L2 6"/>
-    </svg>
-  ),
-  chart: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <path d="M18 20V10M12 20V4M6 20v-6"/>
-    </svg>
-  ),
-  ai: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7h1a1 1 0 011 1v3a1 1 0 01-1 1h-1v1a2 2 0 01-2 2H5a2 2 0 01-2-2v-1H2a1 1 0 01-1-1v-3a1 1 0 011-1h1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/>
-      <circle cx="7.5" cy="14.5" r="1.5"/>
-      <circle cx="16.5" cy="14.5" r="1.5"/>
-    </svg>
-  ),
-  lock: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-      <path d="M7 11V7a5 5 0 0110 0v4"/>
-    </svg>
-  ),
-}
+const rightCards = [
+  { label: 'PostgreSQL', color: '#336791', bg: '#E8EAF6' },
+  { label: 'Redis', color: '#DC382D', bg: '#FFEBEE' },
+  { label: 'GraphQL', color: '#E535AB', bg: '#FCE4EC' },
+  { label: 'Next.js', color: '#000000', bg: '#F5F5F5' },
+  { label: 'MongoDB', color: '#47A248', bg: '#E8F5E9' },
+  { label: 'Kafka', color: '#231F20', bg: '#EFEBE9' },
+]
 
-function FloatingCard({ title, x, y, rotate, delay, color, accent, icon }) {
-  const ref = useRef(null)
+function PhysicsCards({ cards, side }) {
+  const containerRef = useRef(null)
+  const canvasRef = useRef(null)
+  const [cardPositions, setCardPositions] = useState([])
 
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
+    if (!containerRef.current || !canvasRef.current) return
 
-    gsap.fromTo(el,
-      { opacity: 0, y: 40, scale: 0.85 },
-      { opacity: 1, y: 0, scale: 1, duration: 1.2, delay: 0.6 + delay, ease: 'power3.out' }
-    )
+    const { Engine, Render, Runner, Bodies, Composite, Mouse, MouseConstraint, Events, Body } = Matter
 
-    gsap.to(el, {
-      y: 'random(-12, 12)',
-      rotation: rotate + Math.random() * 4 - 2,
-      duration: 'random(5, 7)',
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      delay: delay
+    const container = containerRef.current
+    const width = container.offsetWidth
+    const height = container.offsetHeight
+
+    // Create engine with NO gravity - cards float!
+    const engine = Engine.create({
+      gravity: { x: 0, y: 0 }
     })
-  }, [delay, rotate])
+
+    // Create renderer (invisible - we render our own labels)
+    const render = Render.create({
+      element: container,
+      canvas: canvasRef.current,
+      engine: engine,
+      options: {
+        width,
+        height,
+        wireframes: false,
+        background: 'transparent',
+        pixelRatio: window.devicePixelRatio
+      }
+    })
+
+    // Create soft walls (cards bounce back gently)
+    const wallThickness = 100
+    const wallOptions = {
+      isStatic: true,
+      restitution: 0.5,
+      friction: 0,
+      render: { visible: false },
+      collisionFilter: { category: 0x0001 }
+    }
+    const walls = [
+      Bodies.rectangle(width / 2, height + wallThickness/2, width + 200, wallThickness, wallOptions),
+      Bodies.rectangle(width / 2, -wallThickness/2, width + 200, wallThickness, wallOptions),
+      Bodies.rectangle(-wallThickness/2, height / 2, wallThickness, height + 200, wallOptions),
+      Bodies.rectangle(width + wallThickness/2, height / 2, wallThickness, height + 200, wallOptions),
+    ]
+
+    // Create card bodies - each card gets unique collision category so they don't collide with each other
+    const cardBodies = cards.map((card, i) => {
+      const cardWidth = card.label.length * 9 + 40
+      const cardHeight = 36
+
+      // Single column layout - stack vertically with good spacing
+      const totalCards = cards.length
+      const verticalSpacing = (height - 100) / totalCards
+
+      // Alternate left/right positioning for visual interest
+      const xOffset = (i % 2 === 0) ? width * 0.3 : width * 0.7
+      const x = xOffset + (Math.random() - 0.5) * 40
+      const y = 60 + i * verticalSpacing + (Math.random() - 0.5) * 20
+
+      // Each card has its own category (bit shifted) - only collides with walls (0x0001)
+      const cardCategory = 0x0002 << i
+
+      const body = Bodies.rectangle(x, y, cardWidth, cardHeight, {
+        chamfer: { radius: 18 },
+        restitution: 0.4,
+        friction: 0,
+        frictionAir: 0.05,
+        render: {
+          fillStyle: card.bg,
+          strokeStyle: card.color,
+          lineWidth: 2
+        },
+        label: card.label,
+        cardIndex: i,
+        // Only collide with walls, not other cards
+        collisionFilter: {
+          category: cardCategory,
+          mask: 0x0001 // Only collide with walls
+        }
+      })
+
+      // Gentle initial rotation
+      Body.setAngle(body, (Math.random() - 0.5) * 0.2)
+
+      return body
+    })
+
+    Composite.add(engine.world, [...walls, ...cardBodies])
+
+    // Smooth mouse control
+    const mouse = Mouse.create(canvasRef.current)
+    const mouseConstraint = MouseConstraint.create(engine, {
+      mouse: mouse,
+      constraint: {
+        stiffness: 0.2,
+        damping: 0.2,
+        render: { visible: false }
+      },
+      // Mouse can interact with all cards
+      collisionFilter: {
+        mask: 0xFFFFFFFF
+      }
+    })
+    mouse.pixelRatio = window.devicePixelRatio
+    Composite.add(engine.world, mouseConstraint)
+    render.mouse = mouse
+
+    // Store home positions for each card
+    const homePositions = cardBodies.map(body => ({
+      x: body.position.x,
+      y: body.position.y
+    }))
+
+    // Add gentle floating motion + home position pull
+    let time = 0
+    let animationId
+    Events.on(engine, 'beforeUpdate', () => {
+      time += 0.012
+      cardBodies.forEach((body, i) => {
+        // Only apply forces if not being dragged
+        if (mouseConstraint.body !== body) {
+          // Unique phase offset per card for organic movement
+          const phase = i * 2.1 + (side === 'left' ? 0 : Math.PI)
+          const floatX = Math.sin(time * 0.3 + phase) * 0.012
+          const floatY = Math.cos(time * 0.25 + phase * 0.7) * 0.012
+
+          // Gentle pull back toward home position
+          const home = homePositions[i]
+          const dx = home.x - body.position.x
+          const dy = home.y - body.position.y
+          const homeForceX = dx * 0.0003
+          const homeForceY = dy * 0.0003
+
+          Body.applyForce(body, body.position, {
+            x: floatX + homeForceX,
+            y: floatY + homeForceY
+          })
+
+          // Very gentle rotation drift
+          const targetAngle = Math.sin(time * 0.2 + phase) * 0.1
+          Body.setAngularVelocity(body, (targetAngle - body.angle) * 0.01)
+        }
+      })
+    })
+
+    // Update positions for React labels
+    const updatePositions = () => {
+      const positions = cardBodies.map(body => ({
+        x: body.position.x,
+        y: body.position.y,
+        angle: body.angle,
+        index: body.cardIndex
+      }))
+      setCardPositions(positions)
+      animationId = requestAnimationFrame(updatePositions)
+    }
+
+    // Run
+    const runner = Runner.create()
+    Runner.run(runner, engine)
+    Render.run(render)
+    updatePositions()
+
+    return () => {
+      cancelAnimationFrame(animationId)
+      Render.stop(render)
+      Runner.stop(runner)
+      Events.off(engine, 'beforeUpdate')
+      Engine.clear(engine)
+    }
+  }, [cards, side])
 
   return (
-    <div
-      ref={ref}
-      className="floating-card"
-      style={{
-        left: x,
-        top: y,
-        transform: `rotate(${rotate}deg)`,
-      }}
-    >
-      <div className="card-content" style={{ background: color }}>
-        <div className="card-icon" style={{ color: accent }}>
-          {cardIcons[icon]}
+    <div ref={containerRef} className="physics-cards-container">
+      <canvas ref={canvasRef} className="physics-canvas" />
+      {cardPositions.map((pos, i) => (
+        <div
+          key={i}
+          className="physics-label"
+          style={{
+            transform: `translate(${pos.x}px, ${pos.y}px) rotate(${pos.angle}rad) translate(-50%, -50%)`,
+            '--label-color': cards[pos.index].color,
+            '--label-bg': cards[pos.index].bg,
+          }}
+        >
+          {cards[pos.index].label}
         </div>
-        <span>{title}</span>
-      </div>
+      ))}
     </div>
   )
 }
@@ -106,31 +237,49 @@ export default function Hero() {
       { opacity: 1, x: 0, duration: 0.8 },
       '-=0.6'
     )
-    .fromTo('.hero-photo',
-      { opacity: 0, y: 50, scale: 0.95 },
-      { opacity: 1, y: 0, scale: 1, duration: 1.2 },
+    .fromTo('.hero-photo-container',
+      { opacity: 0, scale: 0.8 },
+      { opacity: 1, scale: 1, duration: 1.2 },
       '-=0.4'
+    )
+    .fromTo('.photo-text-ring',
+      { opacity: 0, rotate: -30 },
+      { opacity: 1, rotate: 0, duration: 1 },
+      '-=0.8'
     )
     .fromTo('.hero-title',
       { opacity: 0, y: 40 },
       { opacity: 1, y: 0, duration: 1 },
-      '-=0.8'
+      '-=0.5'
     )
-    .fromTo('.hero-description',
+    .fromTo('.hero-subtitle',
       { opacity: 0, y: 20 },
       { opacity: 1, y: 0, duration: 0.8 },
-      '-=0.5'
+      '-=0.6'
+    )
+    .fromTo('.physics-cards-container',
+      { opacity: 0 },
+      { opacity: 1, duration: 0.8 },
+      '-=0.4'
     )
     .fromTo('.hero-buttons a',
       { opacity: 0, y: 15 },
       { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 },
-      '-=0.4'
+      '-=0.3'
     )
     .fromTo('.hero-socials a',
       { opacity: 0, scale: 0.8 },
       { opacity: 1, scale: 1, duration: 0.5, stagger: 0.08 },
       '-=0.3'
     )
+
+    // Continuous slow rotation of the text ring
+    gsap.to('.photo-text-ring', {
+      rotate: 360,
+      duration: 60,
+      repeat: -1,
+      ease: 'none'
+    })
 
     return () => {
       tl.kill()
@@ -143,11 +292,10 @@ export default function Hero() {
       <div className="hero-header">
         <div className="hero-header-left">
           <span className="flag">🇮🇳</span>
-          <span className="location-info">IND</span>
-          <span className="time-info">GMT+5:30</span>
+          <span className="location-info">Bangalore, India</span>
         </div>
         <div className="hero-header-center">
-          <span className="logo-name">Sumeet</span>
+          <span className="logo-name">Sumeet Desai</span>
         </div>
         <div className="hero-header-right">
           <span className="status-dot"></span>
@@ -155,31 +303,41 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Floating project cards */}
-      <div className="floating-cards">
-        {projectCards.map((card) => (
-          <FloatingCard key={card.id} {...card} />
-        ))}
-      </div>
-
-      {/* Main content */}
-      <div className="hero-main">
-        {/* Photo cutout with gradient blend */}
-        <div className="hero-photo">
-          <img src="/sumeet.png" alt="Sumeet Desai" />
-          <div className="photo-fade"></div>
+      {/* Main content - three column layout */}
+      <div className="hero-main-new">
+        {/* Left - Physics Cards */}
+        <div className="hero-side hero-side--left">
+          <PhysicsCards cards={leftCards} side="left" />
         </div>
 
-        {/* Typography - cleaner layout */}
-        <div className="hero-text">
-          <h1 className="hero-title">
-            Building <span className="title-highlight">Systems</span>
-            <br />
-            That Scale
-          </h1>
+        {/* Center - Photo and Info */}
+        <div className="hero-center">
+          <div className="hero-photo-container">
+            {/* Rotating text ring */}
+            <svg className="photo-text-ring" viewBox="0 0 300 300">
+              <defs>
+                <path
+                  id="circlePath"
+                  d="M 150, 150 m -120, 0 a 120,120 0 1,1 240,0 a 120,120 0 1,1 -240,0"
+                />
+              </defs>
+              <text className="ring-text">
+                <textPath href="#circlePath">
+                  FULL STACK DEVELOPER • BUILDER • CREATOR • SYSTEMS THINKER •
+                </textPath>
+              </text>
+            </svg>
 
-          <p className="hero-description">
-            Full Stack Developer with 2+ years crafting scalable systems and digital products that perform.
+            {/* Photo */}
+            <div className="hero-photo">
+              <img src="/sumeet.png" alt="Sumeet Desai" />
+            </div>
+          </div>
+
+          <h1 className="hero-title">Hi, I'm Sumeet!</h1>
+
+          <p className="hero-subtitle">
+            Full Stack Developer building scalable systems and digital products at startups.
           </p>
 
           <div className="hero-buttons">
@@ -189,12 +347,8 @@ export default function Hero() {
                 <path d="M5 12h14M12 5l7 7-7 7"/>
               </svg>
             </a>
-            <a href="https://calendly.com" target="_blank" rel="noopener noreferrer" className="btn-secondary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="3" y="4" width="18" height="18" rx="2"/>
-                <path d="M16 2v4M8 2v4M3 10h18"/>
-              </svg>
-              Book a Call
+            <a href="#work" className="btn-secondary">
+              View My Work
             </a>
           </div>
 
@@ -214,13 +368,36 @@ export default function Hero() {
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
               </svg>
             </a>
-            <a href="https://pixelcommit.space" target="_blank" rel="noopener noreferrer" aria-label="PixelCommit">
+            <a href="https://dotkonnekt.com" target="_blank" rel="noopener noreferrer" aria-label="DotKonnekt">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10"/>
-                <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <line x1="12" y1="2" x2="12" y2="5"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="5" y2="12"/>
+                <line x1="19" y1="12" x2="22" y2="12"/>
               </svg>
             </a>
           </div>
+        </div>
+
+        {/* Right - More Physics Cards */}
+        <div className="hero-side hero-side--right">
+          <PhysicsCards cards={rightCards} side="right" />
+        </div>
+      </div>
+
+      {/* Worked With - Simple centered list */}
+      <div className="hero-worked-with">
+        <span className="worked-label">Worked with</span>
+        <div className="worked-logos">
+          <a href="https://dotkonnekt.com" target="_blank" rel="noopener noreferrer" className="worked-logo">DotKonnekt</a>
+          <span className="worked-divider">/</span>
+          <span className="worked-logo">PixelCommit</span>
+          <span className="worked-divider">/</span>
+          <span className="worked-logo">ProcessPay</span>
+          <span className="worked-divider">/</span>
+          <span className="worked-logo">Procesync</span>
         </div>
       </div>
     </section>

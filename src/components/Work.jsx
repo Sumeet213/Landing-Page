@@ -14,6 +14,24 @@ const projects = [
     description: 'Design in the browser. Ship to GitHub.',
     link: 'https://pixelcommit.space'
   },
+  {
+    id: 2,
+    name: 'ProcessPay',
+    domain: 'processpay.ai',
+    color: '#2196F3',
+    image: '/processpay.png',
+    description: 'Streamlined payment processing for modern businesses.',
+    link: 'https://processpay.ai'
+  },
+  {
+    id: 3,
+    name: 'Procesync',
+    domain: 'procesync.ai',
+    color: '#9C27B0',
+    image: '/procesync.png',
+    description: 'Real-time process synchronization and automation.',
+    link: 'https://procesync.ai'
+  },
 ]
 
 export default function Work() {

@@ -76,12 +76,12 @@ export default function About() {
 
           <div className="about-stats">
             <div className="stat">
-              <span className="stat-number">2+</span>
+              <span className="stat-number">3+</span>
               <span className="stat-label">Years Experience</span>
             </div>
             <div className="stat">
-              <span className="stat-number">1M+</span>
-              <span className="stat-label">Docs Processed Monthly</span>
+              <span className="stat-number">3+</span>
+              <span className="stat-label">Products Shipped</span>
             </div>
             <div className="stat">
               <span className="stat-number">2</span>

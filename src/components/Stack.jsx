@@ -11,11 +11,11 @@ export default function Stack() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Base animation
+      // Base animation - slow smooth scroll
       const tl = gsap.to(trackRef.current, {
         xPercent: -50,
         ease: 'none',
-        duration: 20,
+        duration: 45,
         repeat: -1,
       })
 
